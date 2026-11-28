@@ -26,7 +26,7 @@ const PLAYERS = [
   { name: "Brodie King",       weeks: [0,   339, 0, 0,   0,   0,   0, 0, 0, 0, 0, 0, 0] },
   { name: "Chase Tucker",      weeks: [0,   172, 0, 0,   0,   0,   0, 0, 0, 0, 0, 0, 0] },
   { name: "Michelle Beckmann", weeks: [0,   0,   0, 0,   984, 914, 0, 653, 313, 644, 650, 0, 0] },
-  { name: "Patrick Wilson",    weeks: [0,   0,   0, 916, 301, 576, 0, 0, 0, 0, 0, 0, 0] },
+  { name: "Patrick Wilson",    weeks: [0,   0,   0, 916, 301, 576, 0, 0, 0, 0, 0, 0, 3021] },
 ];
 </script>
 <style>
@@ -500,7 +500,7 @@ aside { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
     `Enlist for $${LEAGUE.entryFee} at the front desk and start stacking pins`,
     lead ? `${lead.name} holds the top spot with ${lead.total} pins` : "",
     deadeye && deadeye.v ? `Deadeye of the season so far: ${deadeye.p.name} with ${deadeye.v} in Week ${deadeye.w}` : "",
-    prize ? `${prize} grand prize on the line. ${W - currentWeek} weeks left to claim it` : `${W - currentWeek} weeks left to climb the ranks`,
+    prize ? `${prize} grand prize on the line. ${W - currentWeek} weeks left to claim it` : (W - currentWeek === 0 ? `Final week! Last chance to climb the ranks` : W - currentWeek === 1 ? `1 week left to climb the ranks` : `${W - currentWeek} weeks left to climb the ranks`),
     `Late to the fight? Every week you bowl adds to your total`,
     second && lead ? `${second.name} is ${lead.total - second.total} pins from taking command` : ""
   ].filter(Boolean);
